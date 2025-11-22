@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Register | AI Based Automated Services Hunting Tool{% endblock %}
+
+{% block content %}
+<div class='flex justify-center text-black'>
+    <div class="bg-white p-8 rounded shadow-md w-96">
+            <h1 class='text-center text-black text-3xl my-12 font-bold'>Registration</h1>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label for="{{form.username.id_for_label}}" class="block text-sm font-medium text-gray-700">Username:</label>
+                    <input type="text" name="{{form.username.name}}" id="{{form.username.id}}" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-200 p-2" value="{{form.username.value}}" required>
+                    <span>{{form.username.errors}}</span>
+                </div>
+                <div class="mb-4">
+                    <label for="{{form.email.id_for_label}}" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" name="{{form.email.name}}" id="{{form.email.id}}" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-200 p-2" value="{{form.email.value}}" required>
+                    <span>{{form.email.errors}}</span>
+                </div>
+                <div class="mb-4">
+                    <label for="{{form.password.id_for_label}}" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" name="{{form.password.name}}" id="{{form.password.id}}" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-200 p-2" value="{{form.password.value}}" required>
+                    <span>{{form.password.errors}}</span>
+                </div>
+                <div class="mb-4">
+                    <label for="{{form.passwordConfirmation.id_for_label}}" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                    <input type="password" name="{{form.passwordConfirmation.name}}" id="{{form.passwordConfirmation.id}}" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-200 p-2" value="form.passwordConfirmation.value" required>
+                    <span>{{form.passwordConfirmation.errors}}</span>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-2 rounded hover:bg-indigo-700">Register</button>
+            </form>
+            <p class="mt-4 text-center text-sm text-gray-600">Already have an account? <a href="{% url 'login' %}" class="text-indigo-600 hover:underline">Login</a></p>
+        </div>
+    </div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}View Analysed Insights Data | AI Based Automated Services Hunting Tool{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4 text-center my-10">View Insights</h1>
+<div class="bg-white text-center text-black p-6 rounded shadow-2xl">
+    <h1 class='text-2xl font-bold'>Data Insights</h1>
+<p>Average Rating: {{ avg_rating }}</p>
+<p>Total Sales: {{ total_sales }}</p>
+
+<h2 class='text-2xl font-bold'>Top Keywords</h2>
+<ul>
+    {% for keyword, frequency in top_keywords %}
+        <li>{{ keyword }}: {{ frequency }}</li>
+    {% endfor %}
+</ul>
+
+<ul>
+    {% for country, sales in country_sales.items %}
+        <li>{{ country }}: {{ sales }}</li>
+    {% endfor %}
+</ul>
+
+<h2 class='text-2xl font-bold'>Seller Rank Ratings</h2>
+<ul>
+    {% for rank, rating in rank_ratings.items %}
+        <li>{{ rank }}: {{ rating }}</li>
+    {% endfor %}
+</ul>
+
+</div>
+
+
+{% endblock %}

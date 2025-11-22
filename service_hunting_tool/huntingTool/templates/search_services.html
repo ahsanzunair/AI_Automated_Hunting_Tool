@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Search service | AI Based Automated Services Hunting Tool{% endblock %}
+
+{% block content %}
+<div class="flex justify-center mt-7">
+    <div class="bg-white p-8 rounded text-black shadow-md w-96">
+        <h2 class="text-2xl font-bold mb-6 text-center">Search Services</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label for="keywords" class="block text-sm font-medium text-gray-700">Keywords</label>
+                <input type="text" name="keywords" id="keywords" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-200 p-2" required>
+            </div>
+            <div class="mb-4">
+                <label for="seller_type" class="block text-sm font-medium text-gray-700">Seller Type</label>
+                <select name="seller_type" id="seller_type" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-200 p-2" required>
+                    <option value="individual">Top Rated Seller</option>
+                    <option value="business">Level Two Seller</option>
+                    <option value="business">New Seller</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label for="seller_country" class="block text-sm font-medium text-gray-700">Seller Country</label>
+                <select name="seller_country" id="seller_country" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-200 p-2" required>
+                    <option value="individual">Pakistan</option>
+                    <option value="business">USA</option>
+                    <option value="business">United Kingdom(UK)</option>
+                    <option value="business">Germany</option>
+                    <option value="business">India</option>
+                    <option value="business">Bangladesh</option>
+                    <option value="business">Austrailia</option>
+                    <option value="business">Newzealand</option>
+                </select>
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-2 rounded hover:bg-indigo-700">Search</button>
+        </form>
+    </div>
+    </div>
+
+{% endblock %}

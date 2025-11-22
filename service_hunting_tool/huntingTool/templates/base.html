@@ -1,0 +1,42 @@
+{% load static tailwind_tags %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Based Automated Services Hunting Tool{% endblock %}</title>
+    <link rel="stylesheet" href="{% static "style.css" %}">
+    {% tailwind_css %}
+</head>
+<body class='text-white bg-[rgb(1, 5, 37)]'>
+   <nav class='w-full h-24 flex justify-between px-5 items-center'>
+    <a href="{% url 'home' %}"><h1 class='text-xl md:text-3xl text-center'>AI Based Automated <br> Services Hunting Tool</h1></a>
+    <ul class='flex gap-5'>
+        <li><a class='font-semiboldbold text-xl' href="{% url 'home' %}">Search_Services</a></li>
+        <li><a class='font-semiboldbold text-xl' href="{% url 'insights_view' %}">Analysis</a></li>
+        <li><a class='font-semiboldbold text-xl' href="{% url 'visualize_data' %}">Visualized</a></li>
+        <li><a class='font-semiboldbold text-xl' href="{% url 'sales_pie_chart' %}">sales_pie_chart</a></li>
+    </ul>
+    <div>
+        
+        {% if user.is_authenticated %}
+        <a class='font-bold' href="{% url 'logout' %}">
+            <button>Logout</button>
+        </a>
+        <h1 class='text-white font-bold'>{{ request.user.username }} Welcome</h1>
+        {% else %}
+        <a class="font-bold" href="{% url 'login' %}">
+            <button>Login</button>
+        </a>
+        <a class="font-bold" href="{% url 'register' %}">
+            <button>Register</button>
+        </a>
+    {% endif %}
+    </div>
+   </nav>
+    {% block content %}{% endblock %}
+
+    {% comment %} <script src="{% static "app.js" %}"></script> {% endcomment %}
+</body>
+</html>
